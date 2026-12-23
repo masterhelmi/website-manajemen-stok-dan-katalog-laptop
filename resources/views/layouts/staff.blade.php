@@ -32,6 +32,8 @@
         @yield('content')
     </div>
 
+    @include('partials.chatbot', ['chatbotEndpoint' => route('staff.chatbot.ask')])
+
     @stack('scripts')
 </body>
 </html>

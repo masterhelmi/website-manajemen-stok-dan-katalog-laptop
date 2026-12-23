@@ -25,6 +25,7 @@ class OrderController extends Controller
     {
         $validated = $request->validate([
             'product_id' => 'required|exists:products,id',
+            'quantity' => 'required|integer|min:1',
             'customer_name' => 'required|string|max:255',
             'customer_phone' => 'required|string|max:20',
             'notes' => 'nullable|string',

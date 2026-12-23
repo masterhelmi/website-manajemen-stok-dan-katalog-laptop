@@ -33,6 +33,7 @@
                         <td>{{ $order->customer_name }}<br><small class="text-muted">{{ $order->customer_phone }}</small></td>
                         <td>
                             {{ $order->product->brand ?? '-' }} {{ $order->product->model ?? '-' }}
+                            <br><small class="text-muted">Jumlah: {{ $order->quantity }}</small>
                             <br><small class="text-muted">Rp {{ number_format($order->product->price ?? 0, 0, ',', '.') }}</small>
                         </td>
                         <td>

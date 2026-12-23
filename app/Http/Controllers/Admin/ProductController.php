@@ -79,9 +79,28 @@ class ProductController extends Controller
             'stock' => 'required|integer|min:0',
             'status' => 'required|in:available,booked,sold',
             'description' => 'nullable|string',
+            'photos' => 'nullable|array',
+            'photos.*' => 'image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
+        $photoFiles = $request->file('photos', []);
+        unset($validated['photos']);
+
         $product->update($validated);
+
+        $maxPosition = $product->photos()->max('position') ?? -1;
+        $hasPrimary = $product->photos()->where('is_primary', true)->exists();
+
+        foreach ($photoFiles as $file) {
+            $maxPosition++;
+            $path = $file->store('products/'.$product->id, 'public');
+            $product->photos()->create([
+                'photo_path' => $path,
+                'is_primary' => ! $hasPrimary,
+                'position' => $maxPosition,
+            ]);
+            $hasPrimary = true;
+        }
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil diperbarui.');
     }

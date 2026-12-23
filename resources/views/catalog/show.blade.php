@@ -33,10 +33,11 @@
                     <span class="badge position-absolute top-0 end-0 m-3 fs-6 {{ $badgeClass }}">{{ $badgeText }}</span>
 
                     @php $photos = $product->photos; @endphp
+                    @php $mainPhoto = $product->primaryPhoto ?? $photos->first(); @endphp
 
                     <div class="main-photo mb-3" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
-                        @if($photos->count() > 0)
-                            <img src="{{ $photos->first()->url() }}" alt="{{ $product->brand }} {{ $product->model }}"
+                        @if($mainPhoto)
+                            <img src="{{ $mainPhoto->url() }}" alt="{{ $product->brand }} {{ $product->model }}"
                                  class="img-fluid rounded" id="mainPhoto"
                                  style="max-height: 350px; object-fit: contain; cursor: zoom-in;"
                                  data-bs-toggle="modal" data-bs-target="#photoZoomModal">
@@ -50,7 +51,7 @@
                         @foreach($photos as $photo)
                         <img src="{{ $photo->url() }}" alt="Foto {{ $loop->iteration }}"
                              class="rounded border thumb-photo"
-                             style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; {{ $loop->first ? 'border-color: #1a73e8 !important; border-width: 2px;' : '' }}"
+                             style="width: 60px; height: 60px; object-fit: cover; cursor: pointer; {{ $photo->is($mainPhoto) ? 'border-color: #1a73e8 !important; border-width: 2px;' : '' }}"
                              onclick="document.getElementById('mainPhoto').src = this.src; document.querySelectorAll('.thumb-photo').forEach(t => { t.style.borderColor = ''; t.style.borderWidth = '1px'; }); this.style.borderColor = '#1a73e8'; this.style.borderWidth = '2px';">
                         @endforeach
                     </div>
@@ -125,7 +126,7 @@
     <div class="modal-dialog modal-xl modal-dialog-centered">
         <div class="modal-body p-0 bg-transparent border-0 text-center position-relative">
             <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-1" data-bs-dismiss="modal" aria-label="Tutup" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));"></button>
-            <img src="{{ $photos->first()->url() }}" alt="{{ $product->brand }} {{ $product->model }}" id="zoomImage"
+            <img src="{{ $mainPhoto->url() }}" alt="{{ $product->brand }} {{ $product->model }}" id="zoomImage"
                  class="img-fluid rounded" style="max-height: 90vh; width: auto;">
         </div>
     </div>

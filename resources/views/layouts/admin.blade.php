@@ -41,6 +41,11 @@
                         <i class="fas fa-shopping-cart me-2"></i>Pesanan
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ route('admin.users.index') }}" class="nav-link @if(request()->routeIs('admin.users.*')) active bg-white text-dark @endif" style="color: rgba(255,255,255,.65);">
+                        <i class="fas fa-users me-2"></i>User
+                    </a>
+                </li>
             </ul>
             <div class="mt-auto px-3 py-3 border-top border-white-50">
                 <a href="/" class="text-decoration-none small" style="color: rgba(255,255,255,.65);">
@@ -71,6 +76,9 @@
                 </a>
                 <a href="{{ route('admin.orders.index') }}" class="text-center text-decoration-none small" style="color: rgba(255,255,255,.65);">
                     <i class="fas fa-shopping-cart d-block"></i>Pesanan
+                </a>
+                <a href="{{ route('admin.users.index') }}" class="text-center text-decoration-none small" style="color: rgba(255,255,255,.65);">
+                    <i class="fas fa-users d-block"></i>User
                 </a>
                 <form method="POST" action="{{ route('logout') }}" class="m-0">
                     @csrf

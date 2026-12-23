@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\StockMutation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class StockController extends Controller
 {
@@ -25,18 +26,38 @@ class StockController extends Controller
             'note' => 'nullable|string',
         ]);
 
-        $product = Product::findOrFail($validated['product_id']);
-
-        if ($validated['type'] === 'out' && $product->stock < $validated['quantity']) {
-            return back()->with('error', 'Stok tidak mencukupi.');
-        }
-
         $validated['user_id'] = $request->user()->id;
 
-        StockMutation::create($validated);
+        $updated = DB::transaction(function () use ($validated) {
+            $product = Product::query()
+                ->lockForUpdate()
+                ->findOrFail($validated['product_id']);
 
-        $product->increment('stock', $validated['type'] === 'in' ? $validated['quantity'] : -$validated['quantity']);
-        $product->update(['status' => $product->stock > 0 ? 'available' : 'sold']);
+            if ($validated['type'] === 'out' && $product->stock < $validated['quantity']) {
+                return false;
+            }
+
+            StockMutation::create($validated);
+
+            if ($validated['type'] === 'in') {
+                $product->increment('stock', $validated['quantity']);
+            } else {
+                $product->decrement('stock', $validated['quantity']);
+            }
+
+            $product->refresh();
+            $status = $product->stock > 0
+                ? 'available'
+                : ($product->orders()->where('status', 'booked')->exists() ? 'booked' : 'sold');
+
+            $product->update(['status' => $status]);
+
+            return true;
+        });
+
+        if (! $updated) {
+            return back()->with('error', 'Stok tidak mencukupi.');
+        }
 
         return redirect()->route('admin.stock.index')->with('success', 'Mutasi stok berhasil dicatat.');
     }

@@ -31,9 +31,6 @@
                         </div>
                         <button type="submit" class="btn w-100 text-white fw-medium" style="background-color: #1a73e8;">Login</button>
                     </form>
-                    <p class="text-center mt-3 mb-0 small">
-                        Belum punya akun? <a href="{{ route('register') }}" style="color: #1a73e8;">Daftar</a>
-                    </p>
                 </div>
             </div>
         </div>

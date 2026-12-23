@@ -20,11 +20,16 @@
                     <option value="">Pilih Produk</option>
                     @foreach($products as $product)
                         <option value="{{ $product->id }}" @selected(old('product_id') == $product->id)>
-                            {{ $product->brand }} {{ $product->model }} - Rp {{ number_format($product->price, 0, ',', '.') }}
+                        {{ $product->brand }} {{ $product->model }} (Stok: {{ $product->stock }}) - Rp {{ number_format($product->price, 0, ',', '.') }}
                         </option>
                     @endforeach
                 </select>
                 @error('product_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+            <div class="mb-3">
+                <label for="quantity" class="form-label fw-medium">Jumlah</label>
+                <input type="number" id="quantity" name="quantity" class="form-control @error('quantity') is-invalid @enderror" value="{{ old('quantity', 1) }}" min="1" required>
+                @error('quantity') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <div class="mb-3">
                 <label class="form-label fw-medium">Nama Pelanggan</label>

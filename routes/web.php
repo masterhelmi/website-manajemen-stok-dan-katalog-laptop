@@ -6,9 +6,10 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PhotoController as AdminPhotoController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\StockController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
-use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\AIChatbotController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
@@ -19,11 +20,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/product/{product:slug}', [CatalogController::class, 'show'])->name('catalog.show');
 
+Route::post('/chatbot/ask', [AIChatbotController::class, 'askPublic'])->name('chatbot.ask');
+
 Route::middleware('guest')->group(function () {
     Route::get('login', [LoginController::class, 'create'])->name('login');
     Route::post('login', [LoginController::class, 'store']);
-    Route::get('register', [RegisterController::class, 'create'])->name('register');
-    Route::post('register', [RegisterController::class, 'store']);
 });
 
 Route::post('logout', LogoutController::class)->name('logout')->middleware('auth');
@@ -59,11 +60,16 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::put('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
+
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 });
 
 Route::middleware(['auth', 'role:staff'])->prefix('staff')->name('staff.')->group(function () {
     Route::get('/', [StaffDashboardController::class, 'index'])->name('dashboard');
     Route::get('/stock/api', [StaffStockController::class, 'index'])->name('stock.api');
+    Route::post('/chatbot/ask', [AIChatbotController::class, 'askStaff'])->name('chatbot.ask');
 
     Route::get('/orders', [StaffOrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/create', [StaffOrderController::class, 'create'])->name('orders.create');

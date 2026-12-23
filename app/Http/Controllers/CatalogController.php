@@ -11,7 +11,7 @@ class CatalogController extends Controller
     {
         $categories = Category::all();
         $products = Product::query()
-            ->with('category', 'primaryPhoto')
+            ->with('category', 'primaryPhoto', 'photos')
             ->when(request('search'), fn ($q, $v) => $q->search($v))
             ->when(request('category'), fn ($q, $v) => $q->byCategory($v))
             ->when(request('status'), fn ($q, $v) => $q->where('status', $v))
@@ -23,7 +23,7 @@ class CatalogController extends Controller
 
     public function show(Product $product)
     {
-        $product->load('category', 'photos');
+        $product->load('category', 'photos', 'primaryPhoto');
         return view('catalog.show', compact('product'));
     }
 }

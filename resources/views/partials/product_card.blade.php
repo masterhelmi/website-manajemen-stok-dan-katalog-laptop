@@ -17,9 +17,10 @@
             @endphp
             <span class="badge position-absolute top-0 end-0 m-2 {{ $badgeClass }}">{{ $badgeText }}</span>
 
+            @php($photo = $product->primaryPhoto ?? $product->photos->first())
             <div class="text-center mb-3" style="height: 200px; display: flex; align-items: center; justify-content: center;">
-                @if($product->primaryPhoto)
-                    <img src="{{ $product->primaryPhoto->url() }}" alt="{{ $product->brand }} {{ $product->model }}"
+                @if($photo)
+                    <img src="{{ $photo->url() }}" alt="{{ $product->brand }} {{ $product->model }}"
                          class="img-fluid rounded" style="max-height: 200px; max-width: 100%; object-fit: contain;">
                 @else
                     <i class="fas fa-laptop fa-4x" style="color: #64748b;"></i>

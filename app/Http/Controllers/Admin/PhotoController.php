@@ -18,6 +18,7 @@ class PhotoController extends Controller
         ]);
 
         $maxPosition = $product->photos()->max('position') ?? -1;
+        $hasPrimary = $product->photos()->where('is_primary', true)->exists();
 
         foreach ($request->file('photos') as $file) {
             $path = $file->store('products/' . $product->id, 'public');
@@ -25,9 +26,10 @@ class PhotoController extends Controller
 
             $product->photos()->create([
                 'photo_path' => $path,
-                'is_primary' => $product->photos()->count() === 0 && $maxPosition === 0,
+                'is_primary' => ! $hasPrimary,
                 'position' => $maxPosition,
             ]);
+            $hasPrimary = true;
         }
 
         return back()->with('success', 'Foto berhasil ditambahkan.');

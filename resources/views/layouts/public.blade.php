@@ -40,9 +40,6 @@
                         </li>
                     @else
                         <li class="nav-item">
-                            <a class="btn btn-outline-light rounded-pill px-3" href="{{ route('register') }}">Register</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="btn rounded-pill px-3 text-white" href="{{ route('login') }}" style="background-color: #1a73e8;">Login</a>
                         </li>
                     @endauth
@@ -58,6 +55,8 @@
     <footer class="text-white text-center py-4" style="background-color: #1e3a5f;">
         <p class="mb-0 small">&copy; {{ date('Y') }} Karya Notebook Komputer</p>
     </footer>
+
+    @include('partials.chatbot', ['chatbotEndpoint' => route('chatbot.ask')])
 
     @stack('scripts')
 </body>

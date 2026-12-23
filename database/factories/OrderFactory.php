@@ -17,7 +17,9 @@ class OrderFactory extends Factory
             'product_id' => Product::factory(),
             'customer_name' => fake()->name(),
             'customer_phone' => fake()->phoneNumber(),
-            'status' => fake()->randomElement(['pending', 'booked', 'sold', 'cancelled']),
+            'quantity' => 1,
+            'status' => 'pending',
+            'stock_deducted' => false,
             'notes' => fake()->sentence(),
             'user_id' => User::factory(),
         ];

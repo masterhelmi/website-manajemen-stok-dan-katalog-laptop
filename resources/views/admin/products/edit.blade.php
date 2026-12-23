@@ -63,7 +63,8 @@
                 </div>
                 <div class="col-12">
                     <label class="form-label fw-medium">Tambah Foto Baru</label>
-                    <input type="file" name="photos[]" multiple class="form-control" accept="image/jpeg,image/png,image/jpg,image/webp">
+                    <input type="file" name="photos[]" multiple class="form-control @error('photos.*') is-invalid @enderror" accept="image/jpeg,image/png,image/jpg,image/webp">
+                    @error('photos.*') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     <div class="form-text">Format: JPG, PNG, WebP. Maks 2MB per file.</div>
                 </div>
                 <div class="col-12">

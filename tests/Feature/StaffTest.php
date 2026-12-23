@@ -25,6 +25,7 @@ it('allows staff to create an order', function () {
 
     $response = $this->actingAs($this->staff)->post('/staff/orders', [
         'product_id' => $product->id,
+        'quantity' => 1,
         'customer_name' => 'John Doe',
         'customer_phone' => '08123456789',
     ]);
